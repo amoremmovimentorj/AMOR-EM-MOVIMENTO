@@ -1,0 +1,77 @@
+/* Carrinho Amor em Movimento. Edite os preços só aqui em PRECOS. */
+(function(){
+var WHATS='5521995851494';
+/* ATENÇÃO: preços da Desculpa, Amor e dos chocolates são PROVISÓRIOS. Troque pelos seus. */
+var PRECOS=[
+ {g:'Cestas prontas',id:'romantica',n:'Cesta Romântica',p:150},
+ {g:'Cestas prontas',id:'premium',n:'Cesta Premium',p:220},
+ {g:'Cestas prontas',id:'cafe',n:'Cesta Café da Manhã',p:250},
+ {g:'Cestas prontas',id:'pai',n:'Cesta do Pai',p:100},
+ {g:'Cesta Desculpa, Amor (monte a sua)',id:'desculpa',n:'Base Desculpa, Amor: buquê de rosas e cartão escrito à mão',p:90},
+ {g:'Cesta Desculpa, Amor (monte a sua)',id:'c1',n:'Chocolate: Ferrero Rocher',p:25},
+ {g:'Cesta Desculpa, Amor (monte a sua)',id:'c2',n:'Chocolate: Bis',p:8},
+ {g:'Cesta Desculpa, Amor (monte a sua)',id:'c3',n:'Chocolate: Look',p:6},
+ {g:'Cesta Desculpa, Amor (monte a sua)',id:'c4',n:'Chocolate: Serenata de Amor',p:12},
+ {g:'Cesta Desculpa, Amor (monte a sua)',id:'c5',n:'Chocolate: Nutella',p:18},
+ {g:'Cesta Desculpa, Amor (monte a sua)',id:'c6',n:'Cookies Bauducco',p:7},
+ {g:'Cesta Desculpa, Amor (monte a sua)',id:'c7',n:'Pão de mel Bauducco',p:6}
+];
+var q={},KEY='aem_carrinho';
+try{q=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){}
+function brl(v){return v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'})}
+function find(id){for(var i=0;i<PRECOS.length;i++)if(PRECOS[i].id===id)return PRECOS[i]}
+function tot(){var t=0,c=0;PRECOS.forEach(function(x){var n=q[x.id]||0;t+=n*x.p;c+=n});return{t:t,c:c}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(q))}catch(e){}}
+var css='#aem-fab{position:fixed;right:16px;bottom:16px;z-index:9998;display:flex;gap:8px;align-items:center;min-height:52px;padding:0 20px;background:#d4af37;color:#0e0c0b;font:600 16px Inter,system-ui,sans-serif;border:0;border-radius:28px;cursor:pointer;box-shadow:0 6px 24px #000a}'+
+'#aem-ov{position:fixed;inset:0;background:#000b;z-index:9999;display:none}#aem-ov.on{display:block}'+
+'#aem-p{position:absolute;right:0;top:0;bottom:0;width:min(460px,100%);background:#15110e;color:#f3ece3;font:16px/1.5 Inter,system-ui,sans-serif;border-left:1px solid #d4af37;display:flex;flex-direction:column}'+
+'#aem-p h2{margin:0;font:700 24px "Playfair Display",Georgia,serif;color:#d4af37}#aem-p h3{margin:18px 0 6px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#d4af37}'+
+'.aem-h{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid #2a221d}.aem-b{flex:1;overflow:auto;padding:4px 20px 20px}.aem-f{padding:14px 20px;border-top:1px solid #2a221d;background:#0e0c0b}'+
+'.aem-r{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid #2a221d}.aem-r span{flex:1;min-width:0}.aem-r small{color:#d4af37;display:block}'+
+'.aem-q{display:flex;align-items:center;gap:8px}.aem-q button{width:36px;height:36px;border-radius:50%;border:1px solid #d4af37;background:0;color:#d4af37;font-size:20px;cursor:pointer}'+
+'#aem-p input,#aem-p textarea{width:100%;box-sizing:border-box;margin:4px 0 8px;padding:10px;background:#0e0c0b;color:#f3ece3;border:1px solid #2a221d;border-radius:4px;font:inherit}'+
+'#aem-send{width:100%;min-height:52px;background:#d4af37;color:#0e0c0b;font:600 17px Inter,system-ui,sans-serif;border:0;border-radius:4px;cursor:pointer}#aem-send:disabled{opacity:.4;cursor:default}';
+function build(){
+ var st=document.createElement('style');st.textContent=css;
+ var root=document.createElement('div');root.id='aem-root';
+ root.innerHTML='<button id="aem-fab" type="button"></button><div id="aem-ov"><div id="aem-p" role="dialog" aria-label="Carrinho"><div class="aem-h"><h2>Seu pedido</h2><button type="button" data-aem-close style="background:0;border:0;color:#f3ece3;font-size:28px;cursor:pointer" aria-label="Fechar">&times;</button></div><div class="aem-b" id="aem-list"></div><div class="aem-f"><div style="display:flex;justify-content:space-between;font-size:20px;font-weight:600;margin-bottom:8px"><span>Total</span><span id="aem-tot" style="color:#d4af37"></span></div><button id="aem-send" type="button">Enviar pedido pelo WhatsApp</button><div style="font-size:13px;color:#b9afa4;margin-top:6px">Entrega grátis até 5 km. Acima disso, combinamos o valor no WhatsApp.</div></div></div></div>';
+ document.head.appendChild(st);document.body.appendChild(root);
+ var f=document.getElementById('aem-fab');f.onclick=open;
+ root.addEventListener('click',function(e){var t=e.target;
+  if(t.id==='aem-ov'||t.hasAttribute('data-aem-close'))close();
+  var s=t.getAttribute&&t.getAttribute('data-step');if(s){var id=t.getAttribute('data-id');q[id]=Math.max(0,(q[id]||0)+(+s));save();render()}});
+ document.getElementById('aem-send').onclick=send;render();
+}
+function fields(){return {n:(document.getElementById('aem-n')||{}).value||'',e:(document.getElementById('aem-e')||{}).value||'',d:(document.getElementById('aem-d')||{}).value||'',m:(document.getElementById('aem-m')||{}).value||''}}
+function render(){
+ var keep=fields(),h='',g='';
+ PRECOS.forEach(function(x){
+  if(x.g!==g){g=x.g;h+='<h3>'+g+'</h3>'}
+  var n=q[x.id]||0;
+  h+='<div class="aem-r"><span>'+x.n+'<small>'+brl(x.p)+'</small></span><div class="aem-q"><button type="button" data-step="-1" data-id="'+x.id+'" aria-label="Tirar">&minus;</button><b style="min-width:18px;text-align:center">'+n+'</b><button type="button" data-step="1" data-id="'+x.id+'" aria-label="Adicionar">+</button></div></div>'});
+ h+='<h3>Dados da entrega</h3><input id="aem-n" placeholder="Seu nome" autocomplete="name"><input id="aem-e" placeholder="Endereço e bairro da entrega"><input id="aem-d" placeholder="Data e horário da entrega"><textarea id="aem-m" rows="3" placeholder="Mensagem do cartão (opcional)"></textarea>';
+ document.getElementById('aem-list').innerHTML=h;
+ ['n','e','d','m'].forEach(function(k){document.getElementById('aem-'+k).value=keep[k]});
+ var T=tot();document.getElementById('aem-tot').textContent=brl(T.t);
+ document.getElementById('aem-send').disabled=!T.c;
+ document.getElementById('aem-fab').textContent=T.c?'Carrinho ('+T.c+') - '+brl(T.t):'Carrinho';
+}
+function send(){
+ var T=tot();if(!T.c)return;var f=fields(),L=['Olá! Quero fazer um pedido na Amor em Movimento.','','Pedido:'];
+ PRECOS.forEach(function(x){var n=q[x.id]||0;if(n)L.push('- '+n+'x '+x.n+' ('+brl(n*x.p)+')')});
+ L.push('','Total: '+brl(T.t)+' (mais entrega, se for acima de 5 km)','','Nome: '+(f.n||'a informar'),'Endereço: '+(f.e||'a informar'),'Data e horário: '+(f.d||'a combinar'));
+ if(f.m)L.push('Mensagem do cartão: '+f.m);
+ L.push('','Pagamento: Pix ou dinheiro.');
+ window.open('https://wa.me/'+WHATS+'?text='+encodeURIComponent(L.join('\n')),'_blank');
+}
+function open(){document.getElementById('aem-ov').classList.add('on')}
+function close(){document.getElementById('aem-ov').classList.remove('on')}
+document.addEventListener('click',function(e){
+ var t=e.target.closest&&e.target.closest('[data-add],[data-open]');if(!t)return;
+ var a=t.getAttribute('data-add');if(a&&find(a)){q[a]=(q[a]||0)+1;save()}
+ render();open();
+});
+function init(){if(!document.getElementById('aem-root'))build()}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+window.addEventListener('load',function(){setTimeout(init,300)});
+})();
