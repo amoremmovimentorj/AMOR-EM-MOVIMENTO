@@ -2,6 +2,10 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Cestas de presente românticas, premium, de café da manhã e do pai, entregues de moto em todo o Rio de Janeiro. Surpreenda quem você ama!">
+<meta name="theme-color" content="#0e0c0b">
+<link rel="icon" href="./assets/f76cb3e0248f22117e59b9e97e96c14b.jpg">
 <title>Amor em Movimento</title>
 <script src="./vendor/react.js"></script>
 <script src="./vendor/react-dom.js"></script>
@@ -15,24 +19,36 @@
 <style>
 body{margin:0;background:#0e0c0b;font-family:'Inter',system-ui,sans-serif}
 a{color:#d4af37}a:hover{color:#f0cf6a}
+html{scroll-behavior:smooth}#cestas{scroll-margin-top:72px}
+@keyframes aemBeat{0%,100%{transform:scale(1)}50%{transform:scale(1.28)}}
+@keyframes aemShine{0%{background-position:0 0}100%{background-position:200% 0}}
+.aem-heart{display:inline-block;color:#ff5a73;animation:aemBeat 1.6s ease-in-out infinite;margin:0 10px}
+.aem-top b{font-weight:500;background:linear-gradient(90deg,#f6e3a1,#fff6d6,#d4af37,#f6e3a1);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:aemShine 4s linear infinite}
+.aem-card{transition:transform .25s,box-shadow .25s}.aem-card:hover{transform:translateY(-6px);box-shadow:0 14px 34px rgba(0,0,0,.55)}
+a[href^="https://wa.me"],button[data-add],button[data-open]{transition:filter .2s}a[href^="https://wa.me"]:hover,button[data-add]:hover{filter:brightness(1.12)}
+@media(max-width:640px){.aem-hc{display:none!important}h1{font-size:38px!important}h2{font-size:30px!important}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </helmet>
 <div style="background:#0e0c0b;color:#f3ece3;font-family:'Inter',system-ui,sans-serif;font-size:17px;line-height:1.6;width:100%;box-sizing:border-box">
 
+<!-- Frase do topo -->
+<div class="aem-top" style="background:linear-gradient(90deg,#4a0511,#a30d26 50%,#4a0511);border-bottom:1px solid #d4af37;text-align:center;padding:12px 16px;font-family:'Playfair Display',Georgia,serif;font-style:italic;font-size:clamp(19px,3.4vw,28px);line-height:1.3;letter-spacing:.02em;color:#f6e3a1"><span class="aem-heart" aria-hidden="true">&#9829;</span><b>Surpreenda quem você ama!</b><span class="aem-heart" aria-hidden="true">&#9829;</span></div>
+
 <!-- Cabeçalho -->
-<div style="border-bottom:1px solid #2a221d">
+<div style="border-bottom:1px solid #2a221d;position:sticky;top:0;z-index:50;background:rgba(14,12,11,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)">
 <div style="max-width:1200px;margin:0 auto;padding:20px 24px;box-sizing:border-box;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between">
 <div style="display:flex;align-items:center;gap:12px">
 <img src="./assets/f76cb3e0248f22117e59b9e97e96c14b.jpg" alt="Logo Amor em Movimento" width="52" height="52" style="width:52px;height:52px;border-radius:50%;display:block">
 <span style="font-family:'Playfair Display',Georgia,serif;font-size:24px;font-weight:700;color:#d4af37;letter-spacing:.01em">Amor em Movimento</span>
 </div>
-<a href="#cestas" style="display:inline-flex;align-items:center;min-height:44px;padding:0 4px;color:#f3ece3;text-decoration:none;font-weight:500">Ver cestas</a>
-<button type="button" data-open style="min-height:44px;padding:0 18px;background:transparent;color:#d4af37;border:1px solid #d4af37;border-radius:4px;font:600 15px Inter,system-ui,sans-serif;cursor:pointer">Carrinho</button>
+<div style="display:flex;gap:16px;align-items:center"><a href="#cestas" style="display:inline-flex;align-items:center;min-height:44px;padding:0 4px;color:#f3ece3;text-decoration:none;font-weight:500">Ver cestas</a>
+<button type="button" data-open class="aem-hc" style="min-height:44px;padding:0 18px;background:transparent;color:#d4af37;border:1px solid #d4af37;border-radius:4px;font:600 15px Inter,system-ui,sans-serif;cursor:pointer">Carrinho</button></div>
 </div>
 </div>
 
 <!-- Hero -->
-<div style="background:#0e0c0b">
+<div style="background:radial-gradient(ellipse at 78% 25%,rgba(212,175,55,.16),transparent 55%),#0e0c0b">
 <div style="max-width:1200px;margin:0 auto;padding:88px 24px 96px;box-sizing:border-box;display:flex;flex-wrap:wrap;gap:56px;align-items:center">
 <div style="flex:1 1 420px;min-width:0;display:flex;flex-direction:column;gap:24px">
 <div style="font-size:13px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:#d4af37">Cestas de presente · Rio de Janeiro</div>
@@ -45,7 +61,7 @@ a{color:#d4af37}a:hover{color:#f0cf6a}
 <div style="font-size:15px;color:#b9afa4">WhatsApp: (21) 99585-1494 · Entrega grátis em até 5 km</div>
 </div>
 <div style="flex:1 1 320px;min-width:0;display:flex;justify-content:center">
-<img src="./assets/f76cb3e0248f22117e59b9e97e96c14b.jpg" alt="Logo Amor em Movimento: moto dentro de um coração dourado com rosas" style="width:100%;max-width:440px;height:auto;aspect-ratio:1/1;border-radius:50%;display:block">
+<video autoplay muted loop playsinline preload="auto" poster="./assets/destaque-capa.jpg" aria-label="Cesta Com Amor sendo entregue de surpresa a um casal" style="width:100%;max-width:320px;height:auto;aspect-ratio:9/16;object-fit:cover;border-radius:12px;border:1px solid #d4af37;display:block;background:#000"><source src="./videos/destaque.mp4" type="video/mp4"></video>
 </div>
 </div>
 </div>
@@ -59,7 +75,7 @@ a{color:#d4af37}a:hover{color:#f0cf6a}
 </div>
 <div style="display:flex;flex-wrap:wrap;gap:24px;align-items:stretch">
 
-<div style="flex:1 1 300px;min-width:0;background:#0e0c0b;border:1px solid #2a221d;border-radius:6px;overflow:hidden;display:flex;flex-direction:column">
+<div class="aem-card" style="flex:1 1 300px;min-width:0;background:#0e0c0b;border:1px solid #2a221d;border-radius:6px;overflow:hidden;display:flex;flex-direction:column">
 <img src="./assets/ddd0891e4e16e3671dabf1406d498613.jpg" alt="Cesta Romântica de vime com chocolates e balão Te amo" loading="lazy" style="width:100%;height:320px;object-fit:cover;object-position:center;display:block;border-bottom:1px solid #2a221d">
 <div style="padding:28px;display:flex;flex-direction:column;gap:14px;flex:1">
 <h3 style="margin:0;font-family:'Playfair Display',Georgia,serif;font-size:28px;font-weight:700">Cesta Romântica</h3>
@@ -70,7 +86,7 @@ a{color:#d4af37}a:hover{color:#f0cf6a}
 </div>
 </div>
 
-<div style="flex:1 1 300px;min-width:0;background:#0e0c0b;border:1px solid #d4af37;border-radius:6px;overflow:hidden;display:flex;flex-direction:column">
+<div class="aem-card" style="flex:1 1 300px;min-width:0;background:#0e0c0b;border:1px solid #d4af37;border-radius:6px;overflow:hidden;display:flex;flex-direction:column">
 <img src="./assets/4fd2639479fbf8feb7cc8d4dd08e7b72.jpg" alt="Cesta Premium preta e dourada com pão de mel, cookies, Look, Bis e Ferrero" loading="lazy" style="width:100%;height:320px;object-fit:cover;object-position:center;display:block;border-bottom:1px solid #2a221d">
 <div style="padding:28px;display:flex;flex-direction:column;gap:14px;flex:1">
 <h3 style="margin:0;font-family:'Playfair Display',Georgia,serif;font-size:28px;font-weight:700">Cesta Premium</h3>
@@ -81,7 +97,7 @@ a{color:#d4af37}a:hover{color:#f0cf6a}
 </div>
 </div>
 
-<div style="flex:1 1 300px;min-width:0;background:#0e0c0b;border:1px solid #2a221d;border-radius:6px;overflow:hidden;display:flex;flex-direction:column">
+<div class="aem-card" style="flex:1 1 300px;min-width:0;background:#0e0c0b;border:1px solid #2a221d;border-radius:6px;overflow:hidden;display:flex;flex-direction:column">
 <img src="./assets/cafe-da-manha.jpg" alt="Cesta de Café da Manhã com frutas, flores, Ferrero Rocher, cookies e mini bolo" loading="lazy" style="width:100%;height:320px;object-fit:cover;object-position:center 78%;display:block;border-bottom:1px solid #2a221d">
 <div style="padding:28px;display:flex;flex-direction:column;gap:14px;flex:1">
 <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center">
@@ -95,7 +111,7 @@ a{color:#d4af37}a:hover{color:#f0cf6a}
 </div>
 </div>
 
-<div style="flex:1 1 300px;min-width:0;background:#0e0c0b;border:1px solid #2a221d;border-radius:6px;overflow:hidden;display:flex;flex-direction:column">
+<div class="aem-card" style="flex:1 1 300px;min-width:0;background:#0e0c0b;border:1px solid #2a221d;border-radius:6px;overflow:hidden;display:flex;flex-direction:column">
 <img src="./assets/cesta-do-pai.jpg" alt="Cesta do Pai verde com cerveja, Ruffles e amendoim" loading="lazy" style="width:100%;height:320px;object-fit:cover;object-position:center;display:block;border-bottom:1px solid #2a221d">
 <div style="padding:28px;display:flex;flex-direction:column;gap:14px;flex:1">
 <h3 style="margin:0;font-family:'Playfair Display',Georgia,serif;font-size:28px;font-weight:700">Cesta do Pai</h3>
@@ -106,7 +122,7 @@ a{color:#d4af37}a:hover{color:#f0cf6a}
 </div>
 </div>
 
-<div style="flex:1 1 300px;min-width:0;background:#0e0c0b;border:1px solid #2a221d;border-radius:6px;overflow:hidden;display:flex;flex-direction:column">
+<div class="aem-card" style="flex:1 1 300px;min-width:0;background:#0e0c0b;border:1px solid #2a221d;border-radius:6px;overflow:hidden;display:flex;flex-direction:column">
 <div style="background:#1d1613;border-bottom:1px solid #2a221d"><svg viewBox="0 0 300 320" width="100%" height="320" role="img" aria-label="Desenho de um buquê de rosas vermelhas com chocolates" style="display:block"><defs><symbol id="rs" viewBox="-20 -20 40 40"><circle r="18" fill="#c8102e"/><path d="M-12 -2C-12 -14 10 -14 10 -3C10 6 -4 8 -5 -1C-5 -6 3 -6 3 -2" fill="none" stroke="#7d0a1e" stroke-width="2.5" stroke-linecap="round"/><path d="M-14 6C-8 16 8 16 14 6" fill="none" stroke="#e23a53" stroke-width="2.5" stroke-linecap="round"/></symbol></defs>
 <path d="M150 285L48 112Q150 70 252 112Z" fill="#f2d6dc" stroke="#d4af37" stroke-width="2" stroke-linejoin="round"/>
 <path d="M150 285L96 118M150 285L150 96M150 285L204 118" stroke="#e3b7c1" stroke-width="2" fill="none"/>
@@ -222,7 +238,7 @@ a{color:#d4af37}a:hover{color:#f0cf6a}
 <p style="margin:0;color:#b9afa4">Se você quiser, registramos em vídeo o momento em que a pessoa recebe o presente.</p>
 </div>
 </div>
-<video controls playsinline preload="metadata" poster="./assets/entrega-emocao-capa.jpg" aria-label="Entrega de uma cesta Amor em Movimento" style="width:100%;max-width:340px;height:auto;border-radius:6px;border:1px solid #2a221d;display:block;background:#000"><source src="./videos/entrega-emocao.mp4" type="video/mp4"></video>
+<img src="./assets/abe30366efbc1e1fb54b207a39da1ef8.jpg" alt="Entregador da Amor em Movimento entregando uma cesta de rosas, ursinho e chocolates a uma cliente emocionada" style="width:100%;max-width:560px;height:auto;border-radius:6px;border:1px solid #2a221d;display:block">
 </div>
 </div>
 
