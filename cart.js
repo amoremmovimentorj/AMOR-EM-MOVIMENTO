@@ -2,7 +2,7 @@
    Itens ficam no LocalStorage (aem_carrinho_v2) com tamanho/cor/personalização de cada linha. */
 (function(){
 var WHATS=window.AEM_WHATS||'5521995851494',PRECOS=window.AEM_PRODUTOS||[],FRETES=window.AEM_FRETES||[];
-var KEY='aem_carrinho_v2',L=[],view='cart',saved={n:'',e:'',d:'',m:'',r:''};
+var KEY='aem_carrinho_v2',L=[],view='cart',saved={n:'',w:'',e:'',d:'',m:'',r:''};
 try{L=JSON.parse(localStorage.getItem(KEY)||'[]')||[]}catch(e){}
 if(!L.length)try{var old=JSON.parse(localStorage.getItem('aem_carrinho')||'{}');for(var k in old)if(old[k]>0)L.push({id:k,q:old[k],o:{},m:''})}catch(e){}
 L=L.filter(function(l){return find(l.id)&&l.q>0});
@@ -38,10 +38,12 @@ function build(){
   if(i!==null&&L[i]){if(s)L[i].q=Math.max(0,L[i].q+(+s));if(g('data-rm')!==null||!L[i].q)L.splice(i,1);save();render()}
   var v=g('data-view');if(v){view=v;render()}});
  document.getElementById('aem-send').onclick=send;
- root.addEventListener('change',function(e){if(e.target.id==='aem-r')render()});render();
+ root.addEventListener('change',function(e){if(e.target.id==='aem-r')render()});root.addEventListener('input',upd);render();
 }
-function fields(){var o={};['n','e','d','m','r'].forEach(function(k){var el=document.getElementById('aem-'+k);o[k]=el?el.value:saved[k]});return o}
+function fields(){var o={};['n','w','e','d','m','r'].forEach(function(k){var el=document.getElementById('aem-'+k);o[k]=el?el.value:saved[k]});return o}
 function row(l,i){var x=find(l.id),d=det(l);return '<div class="aem-r"><span>'+esc(x.n)+'<small>'+brl(x.p)+(l.q>1?' cada · '+brl(l.q*x.p)+' no total':'')+'</small>'+(d.length?'<em>'+esc(d.join(' · '))+'</em>':'')+'<button type="button" class="aem-x" data-rm data-i="'+i+'">Remover</button></span><div class="aem-q"><button type="button" data-step="-1" data-i="'+i+'" aria-label="Tirar">&minus;</button><b style="min-width:18px;text-align:center">'+l.q+'</b><button type="button" data-step="1" data-i="'+i+'" aria-label="Adicionar">+</button></div></div>'}
+function miss(f){var m=[];if(!f.n.trim())m.push('nome');if(f.w.replace(/\D/g,'').length<10)m.push('WhatsApp com DDD');if(!f.e.trim())m.push('endereço');if(!f.d.trim())m.push('data de entrega');return m}
+function upd(){var co=view==='checkout'&&tot().c;if(!co)return;var m=miss(fields()),sb=document.getElementById('aem-send');sb.disabled=!frete()||m.length>0;document.getElementById('aem-note').textContent=m.length?'Falta preencher: '+m.join(', ')+'.':'Frete por região; outras regiões são combinadas no WhatsApp. Bebida alcoólica só para maiores de 18 anos.'}
 function frete(){var v=(document.getElementById('aem-r')||{}).value||saved.r||'';if(v==='outra')return{n:'outra região',p:0};for(var i=0;i<FRETES.length;i++)if(FRETES[i].id===v)return FRETES[i];return null}
 function render(){
  saved=fields();var h='',T=tot();
@@ -50,24 +52,25 @@ function render(){
   h+='<p style="color:#b9afa4;margin:24px 0">Seu carrinho está vazio. Escolha uma cesta e toque em "Adicionar ao carrinho".</p><button type="button" data-aem-close style="width:100%;min-height:48px;background:transparent;color:#d4af37;border:1px solid #d4af37;border-radius:4px;font:600 16px Inter,system-ui,sans-serif;cursor:pointer">Ver as cestas</button>';
  }else if(view==='checkout'){
   h+='<button type="button" data-view="cart" style="margin-top:12px;background:0;border:0;color:#d4af37;font:600 15px Inter,system-ui,sans-serif;cursor:pointer;padding:0">&larr; Voltar aos itens</button>';
-  h+='<h3>Entrega</h3><select id="aem-r" aria-label="Região da entrega"><option value="">Região da entrega (para o frete)</option>'+FRETES.map(function(z){return '<option value="'+z.id+'">'+z.n+' - frete '+brl(z.p)+'</option>'}).join('')+'<option value="outra">Outra região (frete a combinar)</option></select><input id="aem-e" placeholder="Endereço e bairro" autocomplete="street-address"><input id="aem-d" placeholder="Data e horário da entrega"><input id="aem-n" placeholder="Seu nome (opcional)" autocomplete="name"><details><summary>Adicionar mensagem ao cartão</summary><textarea id="aem-m" rows="3" maxlength="200" placeholder="Mensagem do cartão"></textarea></details>';
+  h+='<h3>Seus dados</h3><input id="aem-n" placeholder="Seu nome" autocomplete="name"><input id="aem-w" type="tel" inputmode="tel" placeholder="Seu WhatsApp com DDD" autocomplete="tel"><h3>Entrega</h3><select id="aem-r" aria-label="Região da entrega"><option value="">Região da entrega (para o frete)</option>'+FRETES.map(function(z){return '<option value="'+z.id+'">'+z.n+' - frete '+brl(z.p)+'</option>'}).join('')+'<option value="outra">Outra região (frete a combinar)</option></select><input id="aem-e" placeholder="Endereço e bairro" autocomplete="street-address"><input id="aem-d" placeholder="Data desejada (e horário, se quiser)"><details><summary>Mensagem personalizada para o presente (opcional)</summary><textarea id="aem-m" rows="3" maxlength="200" placeholder="Mensagem do cartão"></textarea></details>';
  }else{h+='<h3>Itens escolhidos</h3>'+L.map(row).join('')}
  document.getElementById('aem-list').innerHTML=h;
- ['n','e','d','m','r'].forEach(function(k){var el=document.getElementById('aem-'+k);if(el)el.value=saved[k]});
+ ['n','w','e','d','m','r'].forEach(function(k){var el=document.getElementById('aem-'+k);if(el)el.value=saved[k]});
  var co=view==='checkout'&&T.c,F=co?frete():null;
  document.getElementById('aem-tl').textContent=co?'Total':'Subtotal';
  document.getElementById('aem-tot').textContent=brl(T.t+(F?F.p:0));
  document.getElementById('aem-sub').textContent=co?('Itens '+brl(T.t)+' · Frete: '+(F?(F.p?brl(F.p)+' ('+F.n+')':'a combinar no WhatsApp'):'escolha a região da entrega')):'';
  var sb=document.getElementById('aem-send');sb.textContent=co?'Enviar pedido pelo WhatsApp':'Finalizar pedido';sb.disabled=co?!F:!T.c;
  document.getElementById('aem-note').textContent=co?'Frete por região; outras regiões são combinadas no WhatsApp. Bebida alcoólica só para maiores de 18 anos.':'O frete é calculado ao finalizar o pedido. Bebida alcoólica só para maiores de 18 anos.';
+ upd();
  document.getElementById('aem-fab').textContent=T.c?'Carrinho ('+T.c+') - '+brl(T.t):'Carrinho';
 }
 function send(){
  if(view!=='checkout'){if(tot().c){view='checkout';render()}return}
- var T=tot(),F=frete();if(!T.c||!F)return;var f=fields(),M=['Olá! Quero fazer um pedido na Amor em Movimento.','','Pedido:'];
+ var T=tot(),F=frete();if(!T.c||!F)return;var f=fields();if(miss(f).length)return;var M=['Olá! Quero fazer um pedido na Amor em Movimento.','','Pedido:'];
  L.forEach(function(l){var x=find(l.id),d=det(l);M.push('- '+l.q+'x '+x.n+' ('+brl(l.q*x.p)+')'+(d.length?' ['+d.join('; ')+']':''))});
- M.push('','Itens: '+brl(T.t),'Frete ('+F.n+'): '+(F.p?brl(F.p):'a combinar'),'Total: '+brl(T.t+F.p)+(F.p?'':' (mais o frete a combinar)'),'','Nome: '+(f.n||'a informar'),'Endereço: '+(f.e||'a informar'),'Data e horário: '+(f.d||'a combinar'));
- if(f.m)M.push('Mensagem do cartão: '+f.m);
+ M.push('','Itens: '+brl(T.t),'Frete ('+F.n+'): '+(F.p?brl(F.p):'a combinar'),'Total: '+brl(T.t+F.p)+(F.p?'':' (mais o frete a combinar)'),'','Cliente: '+f.n,'WhatsApp do cliente: '+f.w,'Endereço de entrega: '+f.e,'Data desejada: '+f.d);
+ if(f.m)M.push('Mensagem personalizada: '+f.m);
  M.push('','Pagamento: Pix ou dinheiro.');
  window.open('https://wa.me/'+WHATS+'?text='+encodeURIComponent(M.join('\n')),'_blank');
 }
@@ -87,7 +90,7 @@ function sync(){
  for(i=0;i<a.length;i++){x=find(a[i].getAttribute('data-pedir'));if(x)a[i].href='https://wa.me/'+WHATS+'?text='+encodeURIComponent('Olá! Quero pedir a '+(x.s||x.n)+' ('+brl(x.p)+').')}
 }
 function init(){if(!document.getElementById('aem-root'))build();sync()}
-window.AEMCart={add:function(id,q,o,m){add(id,q,o,m);view='cart';render();open()},open:open};
+window.AEMCart={add:function(id,q,o,m,co){add(id,q,o,m);view=co?'checkout':'cart';render();open()},open:open};
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 window.addEventListener('load',function(){setTimeout(init,300)});
 })();

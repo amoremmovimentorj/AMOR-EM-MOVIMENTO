@@ -23,8 +23,8 @@ nav{display:flex;gap:6px 18px;align-items:center;flex-wrap:wrap}nav a{display:in
 .btn:hover{filter:brightness(1.1)}.ghost{background:transparent;color:#d4af37!important;border:1px solid #d4af37}
 .crumb{font-size:14px;color:#b9afa4;padding:20px 0 0}.crumb a{color:#b9afa4}
 .hero{padding:32px 0 8px}.hero h1{font-size:clamp(32px,6vw,48px);line-height:1.15}.hero p{color:#b9afa4;max-width:620px;margin:10px 0 0}
-.cats{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0}.cats button{min-height:44px;padding:0 18px;background:transparent;color:#f3ece3;border:1px solid #2a221d;border-radius:24px;font:500 15px Inter,system-ui,sans-serif;cursor:pointer}
-.cats button.on{border-color:#d4af37;color:#d4af37}
+.cats{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0}.cats a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;background:transparent;color:#f3ece3;border:1px solid #2a221d;border-radius:24px;font:500 15px Inter,system-ui,sans-serif;cursor:pointer}
+.cats a.on{border-color:#d4af37;color:#d4af37}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:24px;padding-bottom:64px}
 .card{background:#15110e;border:1px solid #2a221d;border-radius:6px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s}.card:hover{transform:translateY(-4px);box-shadow:0 14px 34px rgba(0,0,0,.55)}
 .card img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;border-bottom:1px solid #2a221d}
@@ -49,36 +49,36 @@ footer{border-top:1px solid #2a221d;background:#0a0807;color:#b9afa4;font-size:1
 <nav aria-label="Principal"><a href="./index.html">Início</a><a href="./loja.html" class="on">Loja</a><button type="button" data-open class="btn ghost">Carrinho</button></nav>
 </div></header>
 <main class="w" id="app"><noscript><p>Ative o JavaScript para ver a loja ou <a href="https://wa.me/5521995851494">peça pelo WhatsApp</a>.</p></noscript></main>
-<footer><div class="w">Amor em Movimento · Rio de Janeiro · Entrega de moto · Pix ou dinheiro · <a href="https://wa.me/5521995851494?text=Ol%C3%A1!%20Quero%20fazer%20um%20pedido%20na%20Amor%20em%20Movimento.">WhatsApp (21) 99585-1494</a> · <a href="https://www.instagram.com/amoremovimento.rj/" target="_blank" rel="noopener">Instagram</a><br>Bebida alcoólica só para maiores de 18 anos.</div></footer>
+<footer><div class="w">Amor em Movimento · Rio de Janeiro · Entrega de moto · Pix ou dinheiro · <a href="https://wa.me/5521995851494?text=Ol%C3%A1!%20Quero%20fazer%20um%20pedido%20na%20Amor%20em%20Movimento.">WhatsApp (21) 99585-1494</a> · <a href="https://wa.me/5521976762916?text=Ol%C3%A1!%20Quero%20fazer%20um%20pedido%20na%20Amor%20em%20Movimento.">WhatsApp alternativo (21) 97676-2916</a> · <a href="https://www.instagram.com/amoremovimento.rj/" target="_blank" rel="noopener">Instagram</a><br>Bebida alcoólica só para maiores de 18 anos.</div></footer>
 <script src="./cart.js"></script>
 <script>
 (function(){
-var P=window.AEM_PRODUTOS,app=document.getElementById('app'),cat='Todas',W=window.AEM_WHATS;
+var P=window.AEM_PRODUTOS,app=document.getElementById('app'),cat='Todas',W=window.AEM_WHATS,WP='https://wa.me/'+W+'?text='+encodeURIComponent('Olá! Quero fazer um pedido na Amor em Movimento.');
 function brl(v){return v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'})}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function find(id){for(var i=0;i<P.length;i++)if(P[i].id===id)return P[i]}
-function card(x){return '<article class="card"><a href="?p='+x.id+'" data-nav><img src="'+x.img+'" alt="'+esc(x.s)+'" loading="lazy" decoding="async" width="400" height="500"></a><div><small>'+esc(x.cat)+'</small><h3>'+esc(x.s)+'</h3><span class="pr">'+brl(x.p)+'</span><span class="row"><a class="btn" href="?p='+x.id+'" data-nav>Ver e comprar</a><button type="button" class="btn ghost" data-add="'+x.id+'">+ Carrinho</button></span></div></article>'}
+function card(x){return '<article class="card"><a href="?p='+x.id+'" data-nav><img src="'+x.img+'" alt="'+esc(x.s)+'" loading="lazy" decoding="async" width="400" height="500"></a><div><small>'+esc(x.cat)+'</small><h3>'+esc(x.s)+'</h3><span class="pr">'+brl(x.p)+'</span><span class="row"><a class="btn" href="?p='+x.id+'" data-nav>Ver produto</a><button type="button" class="btn ghost" data-add="'+x.id+'">+ Carrinho</button></span></div></article>'}
 function lista(){
- var cs=['Todas'].concat(window.AEM_CATEGORIAS||[]),f=P.filter(function(x){return cat==='Todas'||x.cat===cat});
+ var cs=['Todas'].concat((window.AEM_CATEGORIAS||[]).filter(function(c){return P.some(function(x){return x.cat===c})})),f=P.filter(function(x){return cat==='Todas'||x.cat===cat});
  document.title='Loja | Amor em Movimento';
- app.innerHTML='<div class="hero"><h1>Cestas de presente com entrega de moto</h1><p>Escolha a cesta, personalize a mensagem do cartão e finalize pelo WhatsApp. Entregamos em todo o Rio de Janeiro.</p></div><div class="cats" role="group" aria-label="Categorias">'+cs.map(function(c){return '<button type="button" data-cat="'+esc(c)+'"'+(c===cat?' class="on"':'')+'>'+esc(c)+'</button>'}).join('')+'</div><div class="grid">'+f.map(card).join('')+'</div>';
+ app.innerHTML='<div class="hero"><h1>Transformamos presentes em momentos inesquecíveis</h1><p>Presentes especiais, personalizados e entregues de moto em todo o Rio de Janeiro. Escolha, escreva a mensagem e finalize pelo WhatsApp.</p><p><a class="btn" target="_blank" rel="noopener" href="'+WP+'">Fazer pedido pelo WhatsApp</a></p></div><div class="cats" role="group" aria-label="Categorias">'+cs.map(function(c){return '<a href="'+(c==='Todas'?'loja.html':'?c='+encodeURIComponent(c))+'" data-nav'+(c===cat?' class="on"':'')+'>'+esc(c)+'</a>'}).join('')+'</div><div class="grid">'+f.map(card).join('')+'</div>';
 }
 function produto(x){
  var op=(x.opcoes||[]).map(function(o){return '<label for="o-'+o.id+'">'+esc(o.rotulo)+'</label><select id="o-'+o.id+'" data-o="'+esc(o.rotulo)+'">'+o.valores.map(function(v){return '<option>'+esc(v)+'</option>'}).join('')+'</select>'}).join('');
  var out=P.filter(function(y){return y.id!==x.id}).slice(0,3);
  document.title=x.s+' | Amor em Movimento';
- app.innerHTML='<nav class="crumb" aria-label="Você está em"><a href="./index.html">Início</a> › <a href="./loja.html" data-nav>Loja</a> › '+esc(x.s)+'</nav><div class="pd"><img src="'+x.img+'" alt="'+esc(x.s)+'" width="600" height="750" decoding="async"><div><small style="color:#b9afa4">'+esc(x.cat)+'</small><h1>'+esc(x.n)+'</h1><div class="pr" style="margin:8px 0">'+brl(x.p)+'</div><p>'+esc(x.desc)+'</p>'+op+(x.msg?'<label for="msg">Mensagem do cartão (opcional)</label><textarea id="msg" rows="3" maxlength="140" placeholder="Ex.: Feliz aniversário, amor!"></textarea>':'')+'<label>Quantidade</label><span class="qt"><button type="button" id="mn" aria-label="Tirar">&minus;</button><b id="qv">1</b><button type="button" id="mp" aria-label="Adicionar">+</button></span><div class="tot">Total: <b id="tt">'+brl(x.p)+'</b> <small>(frete calculado ao finalizar)</small></div><div class="row"><button type="button" class="btn" id="add">Adicionar ao carrinho</button><a class="btn ghost" target="_blank" rel="noopener" href="https://wa.me/'+W+'?text='+encodeURIComponent('Olá! Quero pedir a '+x.s+' ('+brl(x.p)+').')+'">Pedir pelo WhatsApp</a></div></div></div><h2 style="margin-bottom:16px;font-size:28px">Veja também</h2><div class="grid">'+out.map(card).join('')+'</div>';
+ app.innerHTML='<nav class="crumb" aria-label="Você está em"><a href="./index.html">Início</a> › <a href="./loja.html" data-nav>Loja</a> › '+esc(x.s)+'</nav><div class="pd"><img src="'+x.img+'" alt="'+esc(x.s)+'" width="600" height="750" decoding="async"><div><small style="color:#b9afa4">'+esc(x.cat)+'</small><h1>'+esc(x.n)+'</h1><div class="pr" style="margin:8px 0">'+brl(x.p)+'</div><p>'+esc(x.desc)+'</p>'+op+(x.msg?'<label for="msg">Mensagem do cartão (opcional)</label><textarea id="msg" rows="3" maxlength="140" placeholder="Ex.: Feliz aniversário, amor!"></textarea>':'')+'<label>Quantidade</label><span class="qt"><button type="button" id="mn" aria-label="Tirar">&minus;</button><b id="qv">1</b><button type="button" id="mp" aria-label="Adicionar">+</button></span><div class="tot">Total: <b id="tt">'+brl(x.p)+'</b> <small>(frete calculado ao finalizar)</small></div><div class="row"><button type="button" class="btn" id="buy">Comprar agora</button><button type="button" class="btn ghost" id="add">Adicionar ao carrinho</button><a class="btn ghost" target="_blank" rel="noopener" href="https://wa.me/'+W+'?text='+encodeURIComponent('Olá! Quero pedir a '+x.s+' ('+brl(x.p)+').')+'">Fazer pedido pelo WhatsApp</a></div></div></div><h2 style="margin-bottom:16px;font-size:28px">Veja também</h2><div class="grid">'+out.map(card).join('')+'</div>';
  var q=1,qv=document.getElementById('qv');
  function up(){qv.textContent=q;document.getElementById('tt').textContent=brl(q*x.p)}
  document.getElementById('mn').onclick=function(){q=Math.max(1,q-1);up()};
  document.getElementById('mp').onclick=function(){q=Math.min(20,q+1);up()};
- document.getElementById('add').onclick=function(){
-  var o={};[].forEach.call(app.querySelectorAll('[data-o]'),function(s){o[s.getAttribute('data-o')]=s.value});
-  var m=document.getElementById('msg');window.AEMCart.add(x.id,q,o,m?m.value:'')};
+ function go(co){var o={};[].forEach.call(app.querySelectorAll('[data-o]'),function(s){o[s.getAttribute('data-o')]=s.value});
+  var m=document.getElementById('msg');window.AEMCart.add(x.id,q,o,m?m.value:'',co)}
+ document.getElementById('add').onclick=function(){go(false)};
+ document.getElementById('buy').onclick=function(){go(true)};
 }
-function route(){var x=find(new URLSearchParams(location.search).get('p'));x?produto(x):lista();window.scrollTo(0,0);if(location.hash==='#carrinho')window.AEMCart.open()}
+function route(){var Q=new URLSearchParams(location.search),x=find(Q.get('p'));cat=Q.get('c')||'Todas';x?produto(x):lista();window.scrollTo(0,0);if(location.hash==='#carrinho')window.AEMCart.open()}
 app.addEventListener('click',function(e){
- var c=e.target.getAttribute&&e.target.getAttribute('data-cat');if(c){cat=c;lista();return}
  var a=e.target.closest('[data-nav]');if(a&&!e.metaKey&&!e.ctrlKey){e.preventDefault();history.pushState(null,'',a.getAttribute('href').replace(/^\?$/,'loja.html'));route()}
 });
 window.addEventListener('popstate',route);
