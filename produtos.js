@@ -15,3 +15,14 @@ window.AEM_PRODUTOS=[
  {id:'pai',cat:'Kits para presente',s:'Cesta do Pai',n:'Cesta do Pai',p:100,img:'./assets/cesta-do-pai.jpg',desc:'Cerveja gelada e petiscos numa cestinha verde, para presentear o pai do jeito que ele gosta. Os itens podem variar. Bebida alcoólica só para maiores de 18 anos.',msg:true,opcoes:[]},
  {id:'desculpa',cat:'Cestas românticas',s:'Cesta Desculpa, Amor',n:'Cesta Desculpa, Amor (buquê de rosas e Ferrero Rocher)',p:120,img:'./assets/desculpa-amor.jpg',desc:'Buquê de rosas vermelhas e uma caixa de Ferrero Rocher, para abrir a conversa com muito carinho. Imagem ilustrativa.',msg:true,opcoes:[]}
 ];
+
+/* ADICIONAIS do carrinho (aparecem em "Deixe ainda mais especial", só quando há uma cesta no carrinho).
+   Campos: id (único) · n (nome) · p (preço). Para mudar preço ou incluir item novo, edite só aqui. */
+window.AEM_ADICIONAIS=[
+ {id:'ad-balao',n:'Balão',p:15},
+ {id:'ad-cartao',n:'Cartão especial',p:15},
+ {id:'ad-pelucia',n:'Pelúcia',p:30},
+ {id:'ad-vinho',n:'Vinho (conforme estoque)',p:50},
+ {id:'ad-nutella',n:'Nutella extra',p:25},
+ {id:'ad-barra',n:'Barra de chocolate',p:10}
+];

@@ -11,6 +11,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Inter:wght@400;500;600&display=swap">
 <title>Loja | Amor em Movimento</title>
+<link rel="canonical" href="https://rdaraujobjj.github.io/AMOR-EM-MOVIMENTO/loja.html">
+<meta property="og:type" content="website"><meta property="og:locale" content="pt_BR"><meta property="og:site_name" content="Amor em Movimento">
+<meta property="og:url" content="https://rdaraujobjj.github.io/AMOR-EM-MOVIMENTO/loja.html">
+<meta property="og:description" content="Cestas de presente românticas, de café da manhã e do pai, entregues de moto no Rio de Janeiro. Finalize pelo WhatsApp.">
+<meta name="twitter:card" content="summary_large_image">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#0e0c0b;color:#f3ece3;font:17px/1.6 Inter,system-ui,sans-serif}
 a{color:#d4af37;text-decoration:none}a:hover{color:#f0cf6a}h1,h2,h3{font-family:"Playfair Display",Georgia,serif;margin:0}
@@ -37,7 +42,8 @@ label{display:block;font-size:14px;font-weight:600;color:#d4af37;margin:14px 0 4
 select,textarea,input{width:100%;padding:12px;background:#0e0c0b;color:#f3ece3;border:1px solid #2a221d;border-radius:4px;font:inherit}
 .qt{display:inline-flex;align-items:center;gap:10px}.qt button{width:44px;height:44px;border-radius:50%;border:1px solid #d4af37;background:0;color:#d4af37;font-size:22px;cursor:pointer}.qt b{min-width:28px;text-align:center;font-size:20px}
 .tot{font-size:15px;color:#b9afa4;margin:14px 0}.tot b{color:#d4af37;font-size:22px}
-footer{border-top:1px solid #2a221d;background:#0a0807;color:#b9afa4;font-size:15px;padding:28px 0 96px}
+a:focus-visible,button:focus-visible,select:focus-visible,textarea:focus-visible,input:focus-visible{outline:2px solid #f0cf6a;outline-offset:3px}
+footer{border-top:1px solid #2a221d;background:#0a0807;color:#b9afa4;font-size:15px;padding:28px 0 96px}footer a{display:inline-block;padding:10px 2px}
 @media(max-width:640px){.brand span{font-size:19px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -66,7 +72,7 @@ function lista(){
 function produto(x){
  var op=(x.opcoes||[]).map(function(o){return '<label for="o-'+o.id+'">'+esc(o.rotulo)+'</label><select id="o-'+o.id+'" data-o="'+esc(o.rotulo)+'">'+o.valores.map(function(v){return '<option>'+esc(v)+'</option>'}).join('')+'</select>'}).join('');
  var out=P.filter(function(y){return y.id!==x.id}).slice(0,3);
- document.title=x.s+' | Amor em Movimento';
+ document.title=x.s+' | Amor em Movimento';var md=document.querySelector('meta[name=description]');if(md)md.setAttribute('content',x.s+' por '+brl(x.p)+'. '+x.desc);
  app.innerHTML='<nav class="crumb" aria-label="Você está em"><a href="./index.html">Início</a> › <a href="./loja.html" data-nav>Loja</a> › '+esc(x.s)+'</nav><div class="pd"><img src="'+x.img+'" alt="'+esc(x.s)+'" width="600" height="750" decoding="async"><div><small style="color:#b9afa4">'+esc(x.cat)+'</small><h1>'+esc(x.n)+'</h1><div class="pr" style="margin:8px 0">'+brl(x.p)+'</div><p>'+esc(x.desc)+'</p>'+op+(x.msg?'<label for="msg">Mensagem do cartão (opcional)</label><textarea id="msg" rows="3" maxlength="140" placeholder="Ex.: Feliz aniversário, amor!"></textarea>':'')+'<label>Quantidade</label><span class="qt"><button type="button" id="mn" aria-label="Tirar">&minus;</button><b id="qv">1</b><button type="button" id="mp" aria-label="Adicionar">+</button></span><div class="tot">Total: <b id="tt">'+brl(x.p)+'</b> <small>(frete calculado ao finalizar)</small></div><div class="row"><button type="button" class="btn" id="buy">Comprar agora</button><button type="button" class="btn ghost" id="add">Adicionar ao carrinho</button><a class="btn ghost" target="_blank" rel="noopener" href="https://wa.me/'+W+'?text='+encodeURIComponent('Olá! Quero pedir a '+x.s+' ('+brl(x.p)+').')+'">Fazer pedido pelo WhatsApp</a></div></div></div><h2 style="margin-bottom:16px;font-size:28px">Veja também</h2><div class="grid">'+out.map(card).join('')+'</div>';
  var q=1,qv=document.getElementById('qv');
  function up(){qv.textContent=q;document.getElementById('tt').textContent=brl(q*x.p)}
