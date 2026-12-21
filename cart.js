@@ -17,7 +17,7 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;
 function sig(l){return l.id+'|'+JSON.stringify(l.o||{})+'|'+(l.m||'')}
 function tot(){var t=0,c=0;L.forEach(function(l){t+=l.q*find(l.id).p;c+=l.q});return{t:t,c:c}}
 function det(l){var a=[];for(var k in l.o)a.push(k+': '+l.o[k]);if(l.m)a.push('Cartão: "'+l.m+'"');return a}
-function add(id,q,o,m){if(!find(id))return;var n={id:id,q:Math.max(1,q||1),o:o||{},m:(m||'').trim()},s=sig(n),i;
+function add(id,q,o,m){if(!find(id))return;var def={};(find(id).opcoes||[]).forEach(function(x){def[x.rotulo]=x.valores[0]});o=o&&Object.keys(o).length?o:def;var n={id:id,q:Math.max(1,q||1),o:o||{},m:(m||'').trim()},s=sig(n),i;
  for(i=0;i<L.length;i++)if(sig(L[i])===s){L[i].q+=n.q;save();return}L.push(n);save()}
 var css='#aem-fab{position:fixed;right:16px;bottom:16px;z-index:9998;display:flex;gap:8px;align-items:center;min-height:52px;padding:0 20px;background:#d4af37;color:#0e0c0b;font:600 16px Inter,system-ui,sans-serif;border:0;border-radius:28px;cursor:pointer;box-shadow:0 6px 24px #000a}'+
 '#aem-ov{position:fixed;inset:0;background:#000b;z-index:9999;display:none}#aem-ov.on{display:block}'+
